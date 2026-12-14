@@ -14,6 +14,16 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Публічні (не секретні) налаштування збірки з Repository Variables.
+# Токен GitHub для редактора сюди НЕ додається — він вводиться лише в браузері.
+env:
+  VITE_DB_OWNER: ${{ vars.VITE_DB_OWNER }}
+  VITE_DB_REPO: ${{ vars.VITE_DB_REPO }}
+  VITE_DB_BRANCH: ${{ vars.VITE_DB_BRANCH }}
+  VITE_DB_PATH: ${{ vars.VITE_DB_PATH }}
+  VITE_ADMIN_LOGIN: ${{ vars.VITE_ADMIN_LOGIN }}
+  VITE_ADMIN_PASSWORD: ${{ vars.VITE_ADMIN_PASSWORD }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
