@@ -20,6 +20,20 @@
 
 ## 2. Журнал змін
 
+### 2026-12-15 — Публікація на GitHub Pages
+
+- Створено публічний репозиторій:
+  [forschoolacc-hub/bzhd-simulator](https://github.com/forschoolacc-hub/bzhd-simulator).
+- Додано GitHub Actions workflow `.github/workflows/deploy.yml`: на кожен push
+  у `main` виконуються `npm ci`, `npm test`, `npm run build` і публікація
+  `dist/` на GitHub Pages.
+- Увімкнено GitHub Pages із джерелом **GitHub Actions**.
+- Сайт доступний за адресою:
+  [forschoolacc-hub.github.io/bzhd-simulator](https://forschoolacc-hub.github.io/bzhd-simulator/).
+- Перевірено публічну версію в headless Brave (мобільний в’юпорт): сайт
+  завантажується без помилок, 66 кроків і 3 сценарії на місці, горизонтального
+  переповнення немає, QR-код показує публічну адресу.
+
 ### 2026-12-15 — Адаптація під телефон і покращення мобільної зручності
 
 - **Шапка:** кнопки навігації та логотип збільшені до 44×44 px, висота шапки
