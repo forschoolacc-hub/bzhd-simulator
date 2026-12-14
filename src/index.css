@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-serif:
+    Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --color-paper: #efeae0;
+  --color-sheet: #fbf8f1;
+  --color-ink: #1d211d;
+  --color-ink-soft: #52584f;
+  --color-line: #d6cfc1;
+  --color-line-strong: #b3aa97;
+  --color-rust: #b0441f;
+  --color-rust-dark: #8c3315;
+  --color-moss: #2f5d50;
+  --color-ok-bg: #dfe9d8;
+  --color-ok-border: #a2b899;
+  --color-ok-text: #24422b;
+  --color-warn-bg: #f2e4c2;
+  --color-warn-border: #d6b97a;
+  --color-warn-text: #6b4a12;
+  --color-err-bg: #f0d6cc;
+  --color-err-border: #d49b87;
+  --color-err-text: #7a2a18;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image:
+      linear-gradient(to right, rgb(29 33 29 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(29 33 29 / 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: var(--color-rust);
+    color: var(--color-sheet);
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-sm border border-line-strong bg-[#fffdf8] px-3 py-2 text-base leading-relaxed text-ink transition placeholder:text-ink-soft/45 focus:border-ink focus:outline-none focus:ring-2 focus:ring-rust/25 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm;
+  }
+
+  .field-label {
+    @apply mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-rust;
+  }
+
+  .sheet {
+    @apply rounded-sm border border-line-strong bg-sheet shadow-[4px_4px_0_#d9d2c3];
+  }
+}
+
+/* Мобільна зручність: мінімальна площа дотику для кнопок і ручок перетягування */
+@media (max-width: 767px) {
+  button {
+    min-height: 44px;
+  }
+
+  button[aria-label^='Перетягніть'] {
+    min-width: 44px;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .certificate-sheet,
+  .certificate-sheet * {
+    visibility: visible;
+  }
+
+  .certificate-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
