@@ -7,6 +7,13 @@
 
 Деплой відбувається автоматично через GitHub Actions
 (`.github/workflows/deploy.yml`) на кожен push у гілку `main`.
+У репозиторії налаштовано публічні змінні `VITE_DB_OWNER`, `VITE_DB_REPO`,
+`VITE_DB_BRANCH`, `VITE_DB_PATH`, тому сайт читає віддалену базу з
+`public/bzhd-data.json` цього ж репозиторію. Для публікації змін із редактора
+на задеплоєному сайті потрібно увійти в редактор (типово `admin` / `bzhd-admin`,
+краще змінити через Repository Variables `VITE_ADMIN_LOGIN` /
+`VITE_ADMIN_PASSWORD`) і вставити fine-grained GitHub-токен із правом
+`Contents: Read and write` на вкладці «Синхронізація».
 
 ## Що всередині
 
