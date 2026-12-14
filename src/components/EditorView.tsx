@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -72,6 +72,37 @@ export function EditorView({
   const [busyAction, setBusyAction] = useState<'save' | 'pull' | 'push' | null>(
     null,
   );
+  const [isMobileEditing, setIsMobileEditing] = useState(false);
+
+  // На телефоні під час фокусу на текстовому полі ховаємо липку панель
+  // збереження, щоб вона разом із хедером не забирала місце над полем.
+  useEffect(() => {
+    const isTextEditingTarget = (target: EventTarget | null) =>
+      target instanceof HTMLElement &&
+      target.matches(
+        'textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="file"])',
+      );
+
+    const update = () => {
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
+      setIsMobileEditing(isMobile && isTextEditingTarget(document.activeElement));
+    };
+
+    const handleFocusIn = () => update();
+    const handleFocusOut = () => {
+      window.setTimeout(update, 0);
+    };
+
+    window.addEventListener('focusin', handleFocusIn);
+    window.addEventListener('focusout', handleFocusOut);
+    window.addEventListener('resize', update);
+    update();
+    return () => {
+      window.removeEventListener('focusin', handleFocusIn);
+      window.removeEventListener('focusout', handleFocusOut);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
 
   const dirty = useMemo(
     () => JSON.stringify(draft) !== JSON.stringify(db),
@@ -381,7 +412,11 @@ export function EditorView({
         })}
       </div>
 
-      <div className="sticky top-[65px] z-20 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line-strong bg-sheet/95 p-3 shadow-[3px_3px_0_#d9d2c3] backdrop-blur">
+      <div
+        className={`sticky top-[65px] z-20 mt-4 ${
+          isMobileEditing ? 'hidden md:flex' : 'flex'
+        } flex-wrap items-center justify-between gap-3 rounded-sm border border-line-strong bg-sheet/95 p-3 shadow-[3px_3px_0_#d9d2c3] backdrop-blur`}
+      >
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em]">
           {errors.length === 0 ? (
             <span className="inline-flex items-center gap-1.5 text-ok-text">

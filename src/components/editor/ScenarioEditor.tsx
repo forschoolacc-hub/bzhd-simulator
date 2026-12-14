@@ -1,4 +1,5 @@
 import { GripVertical, Plus, Trash2 } from 'lucide-react';
+import { AutoSizeTextarea } from '../AutoSizeTextarea';
 import {
   END_FAIL,
   END_SUCCESS,
@@ -611,7 +612,7 @@ export function ScenarioEditor({
               <label htmlFor="scenario-description" className="field-label">
                 Опис для картки сценарію
               </label>
-              <textarea
+              <AutoSizeTextarea
                 id="scenario-description"
                 className="field"
                 rows={3}
@@ -629,7 +630,7 @@ export function ScenarioEditor({
               <label htmlFor="scenario-goal" className="field-label">
                 Навчальна мета
               </label>
-              <textarea
+              <AutoSizeTextarea
                 id="scenario-goal"
                 className="field"
                 rows={2}
@@ -647,7 +648,7 @@ export function ScenarioEditor({
               <label htmlFor="scenario-failure" className="field-label">
                 Пояснення критичної поразки
               </label>
-              <textarea
+              <AutoSizeTextarea
                 id="scenario-failure"
                 className="field"
                 rows={2}
@@ -796,7 +797,7 @@ export function ScenarioEditor({
                   <label htmlFor="node-situation" className="field-label">
                     Опис ситуації
                   </label>
-                  <textarea
+                  <AutoSizeTextarea
                     id="node-situation"
                     className="field"
                     rows={4}
@@ -920,7 +921,7 @@ export function ScenarioEditor({
                             >
                               Текст варіанту
                             </label>
-                            <textarea
+                            <AutoSizeTextarea
                               id={`${choice.id}-text`}
                               className="field"
                               rows={2}
@@ -1079,7 +1080,7 @@ export function ScenarioEditor({
                             >
                               Пояснення «Чому так?»
                             </label>
-                            <textarea
+                            <AutoSizeTextarea
                               id={`${choice.id}-feedback`}
                               className="field"
                               rows={3}

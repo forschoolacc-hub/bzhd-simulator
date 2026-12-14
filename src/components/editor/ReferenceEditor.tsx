@@ -1,4 +1,5 @@
 import { GripVertical, Plus, Trash2 } from 'lucide-react';
+import { AutoSizeTextarea } from '../AutoSizeTextarea';
 import type { ReferenceMaterial } from '../../types/simulator';
 import { useSortableList } from '../../hooks/useSortableList';
 import { moveItemById, moveItemByIdToId } from '../../utils/reorder';
@@ -102,7 +103,7 @@ export function ReferenceEditor({
           <label htmlFor="db-disclaimer" className="field-label">
             Дисклеймер (показується у футері, довідці та звіті)
           </label>
-          <textarea
+          <AutoSizeTextarea
             id="db-disclaimer"
             className="field"
             rows={3}
@@ -212,7 +213,7 @@ export function ReferenceEditor({
               <label htmlFor={`${material.id}-content`} className="field-label">
                 Текст довідки (Markdown: - список, **жирний**, *курсив*, `код`, [текст](https://…))
               </label>
-              <textarea
+              <AutoSizeTextarea
                 id={`${material.id}-content`}
                 className="field"
                 rows={8}

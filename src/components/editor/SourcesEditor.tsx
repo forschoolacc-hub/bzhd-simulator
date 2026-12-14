@@ -1,4 +1,5 @@
 import { GripVertical, Plus, Trash2 } from 'lucide-react';
+import { AutoSizeTextarea } from '../AutoSizeTextarea';
 import type { SourceItem } from '../../types/simulator';
 import { useSortableList } from '../../hooks/useSortableList';
 import { moveItemById, moveItemByIdToId } from '../../utils/reorder';
@@ -181,7 +182,7 @@ export function SourcesEditor({ sources, onChange }: SourcesEditorProps) {
               <label htmlFor={`${source.id}-desc`} className="field-label">
                 Опис матеріалів
               </label>
-              <textarea
+              <AutoSizeTextarea
                 id={`${source.id}-desc`}
                 className="field"
                 rows={3}
